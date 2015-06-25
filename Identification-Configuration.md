@@ -3,24 +3,62 @@ The identification task can be configured to use any subset of service identific
 YAML Structure
 
 ```
-- name: Protocol Name
-  subtype: service type (service | dataset | metadata)
-  filters: 
-    ors:
-      - type: filter type (simple | complex | regex)
-        object: object to execute the filter against (limited to content or url)
-        value: the filter string
-               # if type == simple: the string is a piece of text for a CONTAINS string filter
-               # if type == complex: it is a nested group of filters (generally an AND group), see below for more info
-               # if type == regex: the value is the regex for a findall filter
-  service_description: 
-  datasets:
-  metadatas:
-  errors:
-  versions:
-    # assumed xpath filter to pull a version value from the response
-    checks:
-      ors:
-    # if this filter matches it uses the default value provided
-    defaults:
+- name: {protocol name}
+  service:
+    - name: {name of the service}
+      request: {}  // name of the service request for this identity
+      filters: 
+        {ands | ors}:
+          - type: {simple | xpath | complex}
+            object: {content | url}
+            value: {text}  // if simple, substring to find; if xpath, the xpath to execute
+      versions:
+        {checks | defaults}:
+          ors:
+            - type: {}
+              object:
+              value: 
+              // if defaults, include the value to return if the check returns True
+              text: 
+      language:
+      errors: 
+  dataset:
+    - name: {name of the dataset type}
+      filters: 
+        {ands | ors}:
+          - type: {simple | xpath | complex}
+            object: {content | url}
+            value: {text}  // if simple, substring to find; if xpath, the xpath to execute
+      versions:
+      language:
+      errors: 
+  metadata:
+    - name: {name of the metadata standard}
+      filters: 
+        {ands | ors}:
+          - type: {simple | xpath | complex}
+            object: {content | url}
+            value: {text}  // if simple, substring to find; if xpath, the xpath to execute
+      versions:
+      language:
+      errors: 
+  resultset:
+    - name: {name of the result set type}  // note these are specific to csw, oai-pmh, opensearch search responses
+      dialect:
+        - text: {}
+        // OR
+        checks:
+          ors:
+            - type: {}
+              object:
+              value: 
+      filters: 
+        {ands | ors}:
+          - type: {simple | xpath | complex}
+            object: {content | url}
+            value: {text}  // if simple, substring to find; if xpath, the xpath to execute
+      versions:
+      language:
+      errors: 
+  file:
 ```
